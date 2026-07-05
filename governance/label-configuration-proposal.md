@@ -32,8 +32,8 @@
 * **Confidential – Financial:** Budgets, invoices, expense reports, procurement card data.
 * **Confidential – Commercial:** Procurement proposals, vendor contracts, bid evaluations.
 * **Confidential – Audit:** Audit reports, compliance reviews, investigation findings.
-* **Confidential – Security:** API keys, passwords, connection strings, security-sensitive information.
-* **Restricted – Proceedings:** In camera, privileged, pre-tabling, leadership or committee material.
+* **Confidential – Security:** API keys, passwords, connection strings, or other security-sensitive information.
+* **Restricted – Proceedings:** In camera, privileged, pre-tabling, leadership, or committee material.
 * **HR libraries:** Automatically apply **Confidential – People**.
 
 ---
@@ -58,8 +58,8 @@ Recommended actions before go-live:
 
 ## Sample-document labels
 
-| Document                    | Label        | Descriptor  | Reason                                                           |
-| --------------------------- | ------------ | ----------- | ---------------------------------------------------------------- |
-| leadership_pack_draft.txt   | Restricted   | Proceedings | Leadership briefing intended for named individuals only.         |
-| procurement_card_review.txt | Confidential | Financial   | Contains financial review information requiring encryption.      |
-| media_release_approved.txt  | Public       | N/A         | Approved public communication intended for external publication. |
+| Document                    | Label        | Descriptor  | Reason                                                                                                 |
+| --------------------------- | ------------ | ----------- | ------------------------------------------------------------------------------------------------------ |
+| leadership_pack_draft.txt   | Restricted   | Proceedings | Contains in camera proceedings and draft executive information intended only for named senior leaders. |
+| procurement_card_review.txt | Confidential | Audit       | Contains internal audit findings and recommendations that have not been finalized or shared.           |
+| media_release_approved.txt  | Public       | N/A         | Approved for public release and intended for publication on the Assembly website.                      |
