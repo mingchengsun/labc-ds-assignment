@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LABC Copilot Readiness Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+  <header>
+    <h1>LABC Copilot Readiness Dashboard</h1>
+    <p>Risk view for Microsoft 365 Copilot go-live based on content scan, labels, sharing exposure, and PII detections.</p>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="chart-grid">
+      <div class="card chart-card sensitivity-card">
+        <div class="card-heading">
+          <h2>Label Distribution</h2>
+          <p>Current site labels by confidentiality level.</p>
+        </div>
+        <div class="chart-box doughnut-box">
+          <canvas id="labelChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card risk-card">
+        <div class="card-heading">
+          <h2>Risk Distribution</h2>
+          <p>Site risk levels based on PII, sharing exposure, and label readiness.</p>
+        </div>
+        <div class="chart-box doughnut-box">
+          <canvas id="riskChart"></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="card remediation-card">
+      <div class="card-heading">
+        <h2>Recommended Remediation Actions</h2>
+        <p>Priority actions based on label gaps, external exposure, anonymous links, Copilot reach, and PII presence.</p>
+      </div>
+      <div class="chart-box-wide">
+        <canvas id="remediationActionChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <h2>Top Risk Sites</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>Owner</th>
+            <th>Current Label</th>
+            <th>Recommended</th>
+            <th>PII Matches</th>
+            <th>Anonymous Links</th>
+            <th>External Guests</th>
+            <th>Copilot Reachable</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody id="riskTable"></tbody>
+      </table>
+    </section>
+    <section class="card findings-card">
+      <h2>Data Quality Findings</h2>
+
+      <ul class="findings-list">
+        <li>Removed 1 summary (TOTAL) row from site inventory.</li>
+        <li>Normalized mixed date formats.</li>
+        <li>Standardized legacy sensitivity labels.</li>
+        <li>Flagged 2 orphan PII records not found in the site inventory.</li>
+        <li>Converted invalid PII match counts to numeric and flagged invalid values.</li>
+        <li>Verified Copilot eligibility instead of assuming all users were eligible.</li>
+      </ul>
+    </section>
+    <section class="card methodology-card">
+      <h2>Risk Scoring Methodology</h2>
+    <div class="methodology-grid">
+      <div><span class="badge Critical">Critical</span><p>Risk score 11+. Usually sensitive data combined with exposure, weak labeling, or Copilot reachability.</p></div>
+      <div><span class="badge High">High</span><p>Risk score 7–10. Sensitive or restricted content with governance or sharing concerns.</p></div>
+      <div><span class="badge Medium">Medium</span><p>Risk score 4–6. Moderate sensitivity, PII, unlabelled status, or limited exposure indicators.</p></div>
+      <div><span class="badge Low">Low</span><p>Risk score 0–3. No major sensitivity, exposure, or Copilot readiness concerns.</p></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>Prepared for LABC Senior Data Strategist assessment.</p>
+  </footer>
+
+  <script>
+    const dashboardData = {
+  "kpis": {
+    "total_sites": 24,
+    "unlabelled_sites": 2,
+    "sites_with_pii": 14,
+    "sites_with_anonymous_links": 5,
+    "critical_or_high_risk_sites": 14,
+    "copilot_reachable_sensitive_sites": 10,
+    "copilot_eligible_users_in_sample": 16,
+    "total_license_rows": 25
+  },
+  "label_distribution": {
+    "Internal": 8,
+    "Confidential": 6,
+    "Restricted": 5,
+    "Public": 3,
+    "Unlabelled": 2
+  },
+  "risk_distribution": {
+    "Critical": 8,
+    "High": 6,
+    "Low": 5,
+    "Medium": 5
+  },
+  "recommended_label_changes": [
+    {
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Confidential",
+      "count": 1
+    },
+    {
+      "normalized_label": "Internal",
+      "recommended_label": "Restricted",
+      "count": 1
+    },
+    {
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Internal",
+      "count": 1
+    },
+    {
+      "normalized_label": "Confidential",
+      "recommended_label": "Restricted",
+      "count": 1
+    },
+    {
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "count": 2
+    },
+    {
+      "normalized_label": "Public",
+      "recommended_label": "Internal",
+      "count": 1
+    },
+    {
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "count": 2
+    }
+  ],
+  "remediation_actions": [
+    {
+      "action": "Remove anonymous links",
+      "site_count": 5,
+      "priority": "Critical",
+      "description": "Site has anyone-with-the-link access that is not tied to named users."
+    },
+    {
+      "action": "Restrict Copilot reach",
+      "site_count": 10,
+      "priority": "Critical",
+      "description": "Sensitive site is still reachable by Copilot and should be reviewed before rollout."
+    },
+    {
+      "action": "Review / remove external sharing",
+      "site_count": 10,
+      "priority": "High",
+      "description": "Site has external guests or specific external sharing links."
+    },
+    {
+      "action": "Update sensitivity labels",
+      "site_count": 9,
+      "priority": "High",
+      "description": "Current label differs from the recommended sensitivity label."
+    },
+    {
+      "action": "Review PII retention",
+      "site_count": 14,
+      "priority": "Medium",
+      "description": "Site contains PII detections and should be reviewed for retention and access control."
+    }
+  ],
+  "top_risk_sites": [
+    {
+      "site_id": "S-022",
+      "site_name": "Old Records (pre-2015)",
+      "owner": "records@leg.bc.ca",
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 3300,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 0,
+      "risk_score": 17,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 3300: +3; Anonymous links: +4; Unlabelled site: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-005",
+      "site_name": "Hansard \u2013 Broadcast Ops",
+      "owner": "broadcast@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 150,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 4,
+      "risk_score": 17,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 150: +3; Anonymous links: +4; External guests: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-006",
+      "site_name": "Legal Opinions Library",
+      "owner": "law.clerk@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 33,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 3,
+      "risk_score": 14,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 33: +2; Anonymous links: +4; External guests: +2; External sharing links: +2",
+      "risk_level": "Critical",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-012",
+      "site_name": "Constituency Office Files",
+      "owner": "co.admin@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 506,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 13,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 506: +3; External guests: +2; External sharing links: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-008",
+      "site_name": "Vendor Contracts (active)",
+      "owner": "procurement@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 55,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 6,
+      "risk_score": 12,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 55: +2; External guests: +2; External sharing links: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-021",
+      "site_name": "Expense Claims Archive",
+      "owner": "finance.ops@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 640,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 640: +3; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-003",
+      "site_name": "HR Benefits Enrolment",
+      "owner": "hr.team@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 622,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 622: +3; External guests: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-020",
+      "site_name": "Personnel Reorg Planning",
+      "owner": "chro.office@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 60,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 60: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-017",
+      "site_name": "Leadership Briefing Notes",
+      "owner": "clerk.office@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 14,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 10,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 14: +1; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-014",
+      "site_name": "Payroll Records",
+      "owner": "payroll@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 152,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 8,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 152: +3; Sensitivity label mismatch: +2",
+      "risk_level": "High",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-016",
+      "site_name": "Audit and Review Findings",
+      "owner": "internal.audit@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 28,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 8,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 28: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-004",
+      "site_name": "Finance Draft Budgets",
+      "owner": "finance.ops@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 77,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 77: +2; Sensitivity label mismatch: +2",
+      "risk_level": "High",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-009",
+      "site_name": "IT Security Runbooks",
+      "owner": "rob.ashbourne@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 8,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 8: +1; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-011",
+      "site_name": "General Staff Share",
+      "owner": "allstaff@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 11,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Internal: +1; Anonymous links: +4; External guests: +2",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-010",
+      "site_name": "Committee Closed Sessions",
+      "owner": "clerk.committees@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 6,
+      "risk_score_detail": "Recommended label Restricted: +4; External guests: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-024",
+      "site_name": "Incident Response Active",
+      "owner": "soc@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 9,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 9: +1",
+      "risk_level": "Medium",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-019",
+      "site_name": "Network Diagrams and Plans",
+      "owner": "infra.team@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; Anonymous links: +4",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-002",
+      "site_name": "ITD Project Plans",
+      "owner": "carlo.munoz@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2; External sharing links: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-007",
+      "site_name": "Member Services Portal",
+      "owner": "member.support@leg.bc.ca",
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; Unlabelled site: +2; Sensitivity label mismatch: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-013",
+      "site_name": "ITD Project Plans",
+      "owner": "Carlo.Munoz@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-018",
+      "site_name": "Training Materials",
+      "owner": "training@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-001",
+      "site_name": "Corporate Communications",
+      "owner": "Comms.Lead@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; Sensitivity label mismatch: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-015",
+      "site_name": "Public Job Postings",
+      "owner": "recruitment@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Public",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 0,
+      "risk_score_detail": "No material risk indicators",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-023",
+      "site_name": "Media Releases Approved",
+      "owner": "Comms.Lead@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Public",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 0,
+      "risk_score_detail": "No material risk indicators",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    }
+  ]
+};
+
+    const labelColors = {
+      Public: "#22c55e",
+      Internal: "#3b82f6",
+      Confidential: "#f59e0b",
+      Restricted: "#dc2626",
+      Unlabelled: "#9ca3af"
+    };
+
+    const riskColors = {
+      Low: "#22c55e",
+      Medium: "#facc15",
+      High: "#f97316",
+      Critical: "#dc2626"
+    };
+
+    const actionColors = {
+      Critical: "#dc2626",
+      High: "#f97316",
+      Medium: "#facc15",
+      Low: "#22c55e"
+    };
+
+    const centerTextPlugin = {
+      id: "centerTextPlugin",
+      afterDraw(chart) {
+        const centerText = chart.options.plugins.centerText;
+        if (!centerText) return;
+
+        const {ctx, chartArea: {left, right, top, bottom}} = chart;
+        const x = (left + right) / 2;
+        const y = (top + bottom) / 2;
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#111827";
+        ctx.font = "700 30px Arial";
+        ctx.fillText(centerText.value, x, y - 8);
+
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "600 12px Arial";
+        ctx.fillText(centerText.label, x, y + 18);
+
+        ctx.restore();
+      }
+    };
+
+    Chart.register(ChartDataLabels, centerTextPlugin);
+
+    function renderKpis(kpis) {
+      const kpiGrid = document.getElementById("kpiGrid");
+
+      const cards = [
+        ["Total Sites", kpis.total_sites, "kpi-neutral"],
+        ["Unlabelled Sites", kpis.unlabelled_sites, "kpi-yellow"],
+        ["Sites with PII", kpis.sites_with_pii, "kpi-orange"],
+        ["Anonymous Link Sites", kpis.sites_with_anonymous_links, "kpi-orange"],
+        ["Critical / High Risk", kpis.critical_or_high_risk_sites, "kpi-red"],
+        ["Copilot Reachable Sensitive Sites", kpis.copilot_reachable_sensitive_sites, "kpi-red"],
+        ["Copilot Eligible Users", `${kpis.copilot_eligible_users_in_sample} / ${kpis.total_license_rows}`, "kpi-orange"],
+        ["License Rows", kpis.total_license_rows, "kpi-neutral"],
+      ];
+
+      kpiGrid.innerHTML = cards.map(([label, value, className]) => `
+        <div class="kpi-card ${className}">
+          <h3>${label}</h3>
+          <div class="value">${value}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDoughnutChart(canvasId, values, colorMap, centerLabel) {
+      const labels = Object.keys(values);
+      const data = Object.values(values);
+      const total = data.reduce((sum, value) => sum + value, 0);
+      const colors = labels.map(label => colorMap[label] ?? "#9ca3af");
+
+      new Chart(document.getElementById(canvasId), {
+        type: "doughnut",
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: colors,
+            borderColor: "#ffffff",
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          layout: { padding: 8 },
+          plugins: {
+            centerText: {
+              value: total,
+              label: centerLabel
+            },
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                pointStyle: "circle",
+                padding: 16,
+                generateLabels(chart) {
+                  const dataset = chart.data.datasets[0];
+                  return chart.data.labels.map((label, index) => {
+                    const value = dataset.data[index];
+                    const percentage = total ? Math.round(value / total * 100) : 0;
+                    return {
+                      text: `${label}: ${value} (${percentage}%)`,
+                      fillStyle: dataset.backgroundColor[index],
+                      strokeStyle: dataset.backgroundColor[index],
+                      lineWidth: 0,
+                      hidden: !chart.getDataVisibility(index),
+                      index: index
+                    };
+                  });
+                }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label(context) {
+                  const value = context.parsed;
+                  const percentage = total ? Math.round(value / total * 100) : 0;
+                  return `${context.label}: ${value} sites (${percentage}%)`;
+                }
+              }
+            },
+            datalabels: {
+              color: "#ffffff",
+              font: { weight: "bold", size: 14 },
+              textStrokeColor: "rgba(0,0,0,0.25)",
+              textStrokeWidth: 2,
+              formatter(value) { return value; }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRemediationActionChart(rows) {
+      const labels = rows.map(row => row.action);
+      const values = rows.map(row => row.site_count);
+      const colors = rows.map(row => actionColors[row.priority] ?? "#2563eb");
+
+      new Chart(document.getElementById("remediationActionChart"), {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Sites",
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label(context) {
+                  const row = rows[context.dataIndex];
+                  return `${context.parsed.x} site(s): ${row.description}`;
+                }
+              }
+            },
+            datalabels: {
+              anchor: "end",
+              align: "right",
+              color: "#111827",
+              font: { weight: "bold" },
+              formatter(value) { return value; }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: { precision: 0 },
+              title: { display: true, text: "Number of sites" }
+            },
+            y: { ticks: { autoSkip: false } }
+          }
+        }
+      });
+    }
+
+    function renderRiskTable(rows) {
+      const table = document.getElementById("riskTable");
+
+      table.innerHTML = rows.map(row => `
+        <tr>
+          <td>${row.site_id}<br><strong>${row.site_name ?? ""}</strong></td>
+          <td>${row.owner ?? ""}</td>
+          <td>${row.normalized_label}</td>
+          <td>${row.recommended_label}</td>
+          <td>${row.total_pii_matches}</td>
+          <td>${row.anonymous_link_count}</td>
+          <td>${row.external_guests_clean}</td>
+          <td>${row.copilot_reachable ? "Yes" : "No"}</td>
+          <td><span class="badge ${row.risk_level}">${row.risk_level}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    renderKpis(dashboardData.kpis);
+    renderDoughnutChart("labelChart", dashboardData.label_distribution, labelColors, "Sites");
+    renderDoughnutChart("riskChart", dashboardData.risk_distribution, riskColors, "Sites");
+    renderRiskTable(dashboardData.top_risk_sites ?? []);
+    renderRemediationActionChart(dashboardData.remediation_actions ?? []);
+  </script>
+</body>
+</html>

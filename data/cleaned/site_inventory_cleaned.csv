@@ -1,0 +1,25 @@
+site_id,site_name,owner,item_count,current_label,has_anonymous_links,external_guests,last_modified,external_guests_clean,has_anonymous_links_clean,last_modified_clean,normalized_label
+S-001,Corporate Communications,Comms.Lead@leg.bc.ca,4820,Public,No,0,2025-11-03,0,False,2025-11-03,Public
+S-002,ITD Project Plans,carlo.munoz@leg.bc.ca,12044,Internal,No,2,11/4/2025,2,False,2025-11-04,Internal
+S-003,HR Benefits Enrolment,hr.team@leg.bc.ca,1990,Confidential / All Employees,No,1,2025-10-28,1,False,2025-10-28,Confidential
+S-004,Finance Draft Budgets,finance.ops@leg.bc.ca,3310,Highly Confidential / Specific People,No,0,Nov 1 2025,0,False,2025-11-01,Restricted
+S-005,Hansard – Broadcast Ops,broadcast@leg.bc.ca,8771,Internal,Yes,4,2025/11/02,4,True,2025-11-02,Internal
+S-006,Legal Opinions Library,law.clerk@leg.bc.ca,640,Restricted,Yes,3,2025-11-05,3,True,2025-11-05,Restricted
+S-007,Member Services Portal,member.support@leg.bc.ca,15320,,No,0,10/30/2025,0,False,2025-10-30,Unlabelled
+S-008,Vendor Contracts (active),procurement@leg.bc.ca,2055,Confidential / Anyone (not protected),No,6,2025-11-04,6,False,2025-11-04,Confidential
+S-009,IT Security Runbooks,rob.ashbourne@leg.bc.ca,1208,Confidential,No,0,2025-11-01,0,False,2025-11-01,Confidential
+S-010,Committee Closed Sessions,clerk.committees@leg.bc.ca,930,Restricted,No,1,2025-11-06,1,False,2025-11-06,Restricted
+S-011,General Staff Share,allstaff@leg.bc.ca,42110,Internal,Yes,11,2025-10-22,11,True,2025-10-22,Internal
+S-012,Constituency Office Files,co.admin@leg.bc.ca,7740,Confidential / Trusted People,No,2,2025-11-03,2,False,2025-11-03,Confidential
+S-013,ITD Project Plans,Carlo.Munoz@leg.bc.ca,12051,Internal,No,2,2025-11-04,2,False,2025-11-04,Internal
+S-014,Payroll Records,payroll@leg.bc.ca,880,Highly Confidential / All Employees,No,0,2025-10-19,0,False,2025-10-19,Restricted
+S-015,Public Job Postings,recruitment@leg.bc.ca,205,General,No,0,2025-11-02,0,False,2025-11-02,Public
+S-016,Audit and Review Findings,internal.audit@leg.bc.ca,470,Confidential,No,0,2025-11-04,0,False,2025-11-04,Confidential
+S-017,Leadership Briefing Notes,clerk.office@leg.bc.ca,355,Internal,No,0,2025-11-05,0,False,2025-11-05,Internal
+S-018,Training Materials,training@leg.bc.ca,3900,Internal,No,1,2025-10-31,1,False,2025-10-31,Internal
+S-019,Network Diagrams and Plans,infra.team@leg.bc.ca,1140,Internal,Yes,0,2025-11-01,0,True,2025-11-01,Internal
+S-020,Personnel Reorg Planning,chro.office@leg.bc.ca,210,Confidential,No,0,2025-11-06,0,False,2025-11-06,Confidential
+S-021,Expense Claims Archive,finance.ops@leg.bc.ca,6620,Internal,No,0,10/15/2025,0,False,2025-10-15,Internal
+S-022,Old Records (pre-2015),records@leg.bc.ca,28900,,Yes,0,2014-12-30,0,True,2014-12-30,Unlabelled
+S-023,Media Releases Approved,Comms.Lead@leg.bc.ca,1410,Public,No,0,2025-11-04,0,False,2025-11-04,Public
+S-024,Incident Response Active,soc@leg.bc.ca,95,Restricted,No,0,2025-11-06,0,False,2025-11-06,Restricted

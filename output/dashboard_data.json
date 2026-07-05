@@ -1,0 +1,432 @@
+{
+  "kpis": {
+    "total_sites": 24,
+    "unlabelled_sites": 2,
+    "sites_with_pii": 14,
+    "sites_with_anonymous_links": 5,
+    "critical_or_high_risk_sites": 14,
+    "copilot_reachable_sensitive_sites": 10,
+    "copilot_eligible_users_in_sample": 16,
+    "total_license_rows": 25
+  },
+  "label_distribution": {
+    "Internal": 8,
+    "Confidential": 6,
+    "Restricted": 5,
+    "Public": 3,
+    "Unlabelled": 2
+  },
+  "risk_distribution": {
+    "Critical": 8,
+    "High": 6,
+    "Low": 5,
+    "Medium": 5
+  },
+  "recommended_label_changes": [
+    {
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Confidential",
+      "count": 1
+    },
+    {
+      "normalized_label": "Internal",
+      "recommended_label": "Restricted",
+      "count": 1
+    },
+    {
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Internal",
+      "count": 1
+    },
+    {
+      "normalized_label": "Confidential",
+      "recommended_label": "Restricted",
+      "count": 1
+    },
+    {
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "count": 2
+    },
+    {
+      "normalized_label": "Public",
+      "recommended_label": "Internal",
+      "count": 1
+    },
+    {
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "count": 2
+    }
+  ],
+  "remediation_actions": [
+    {
+      "action": "Remove anonymous links",
+      "site_count": 5,
+      "priority": "Critical",
+      "description": "Site has anyone-with-the-link access that is not tied to named users."
+    },
+    {
+      "action": "Restrict Copilot reach",
+      "site_count": 10,
+      "priority": "Critical",
+      "description": "Sensitive site is still reachable by Copilot and should be reviewed before rollout."
+    },
+    {
+      "action": "Review / remove external sharing",
+      "site_count": 10,
+      "priority": "High",
+      "description": "Site has external guests or specific external sharing links."
+    },
+    {
+      "action": "Update sensitivity labels",
+      "site_count": 9,
+      "priority": "High",
+      "description": "Current label differs from the recommended sensitivity label."
+    },
+    {
+      "action": "Review PII retention",
+      "site_count": 14,
+      "priority": "Medium",
+      "description": "Site contains PII detections and should be reviewed for retention and access control."
+    }
+  ],
+  "top_risk_sites": [
+    {
+      "site_id": "S-022",
+      "site_name": "Old Records (pre-2015)",
+      "owner": "records@leg.bc.ca",
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 3300,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 0,
+      "risk_score": 17,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 3300: +3; Anonymous links: +4; Unlabelled site: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-005",
+      "site_name": "Hansard \u2013 Broadcast Ops",
+      "owner": "broadcast@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 150,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 4,
+      "risk_score": 17,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 150: +3; Anonymous links: +4; External guests: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-006",
+      "site_name": "Legal Opinions Library",
+      "owner": "law.clerk@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 33,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 3,
+      "risk_score": 14,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 33: +2; Anonymous links: +4; External guests: +2; External sharing links: +2",
+      "risk_level": "Critical",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-012",
+      "site_name": "Constituency Office Files",
+      "owner": "co.admin@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 506,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 13,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 506: +3; External guests: +2; External sharing links: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-008",
+      "site_name": "Vendor Contracts (active)",
+      "owner": "procurement@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 55,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 6,
+      "risk_score": 12,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 55: +2; External guests: +2; External sharing links: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-021",
+      "site_name": "Expense Claims Archive",
+      "owner": "finance.ops@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 640,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 640: +3; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-003",
+      "site_name": "HR Benefits Enrolment",
+      "owner": "hr.team@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 622,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 622: +3; External guests: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-020",
+      "site_name": "Personnel Reorg Planning",
+      "owner": "chro.office@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 60,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 11,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 60: +2; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "Critical",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-017",
+      "site_name": "Leadership Briefing Notes",
+      "owner": "clerk.office@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 14,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 10,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 14: +1; Sensitivity label mismatch: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-014",
+      "site_name": "Payroll Records",
+      "owner": "payroll@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 152,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 8,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 152: +3; Sensitivity label mismatch: +2",
+      "risk_level": "High",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-016",
+      "site_name": "Audit and Review Findings",
+      "owner": "internal.audit@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 28,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 8,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 28: +2; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-004",
+      "site_name": "Finance Draft Budgets",
+      "owner": "finance.ops@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 77,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 77: +2; Sensitivity label mismatch: +2",
+      "risk_level": "High",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-009",
+      "site_name": "IT Security Runbooks",
+      "owner": "rob.ashbourne@leg.bc.ca",
+      "normalized_label": "Confidential",
+      "recommended_label": "Confidential",
+      "total_pii_matches": 8,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Confidential: +3; PII matches 8: +1; Copilot reachable sensitive site: +3",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-011",
+      "site_name": "General Staff Share",
+      "owner": "allstaff@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 11,
+      "risk_score": 7,
+      "risk_score_detail": "Recommended label Internal: +1; Anonymous links: +4; External guests: +2",
+      "risk_level": "High",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-010",
+      "site_name": "Committee Closed Sessions",
+      "owner": "clerk.committees@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 6,
+      "risk_score_detail": "Recommended label Restricted: +4; External guests: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-024",
+      "site_name": "Incident Response Active",
+      "owner": "soc@leg.bc.ca",
+      "normalized_label": "Restricted",
+      "recommended_label": "Restricted",
+      "total_pii_matches": 9,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Restricted: +4; PII matches 9: +1",
+      "risk_level": "Medium",
+      "copilot_reachable": false
+    },
+    {
+      "site_id": "S-019",
+      "site_name": "Network Diagrams and Plans",
+      "owner": "infra.team@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 1,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; Anonymous links: +4",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-002",
+      "site_name": "ITD Project Plans",
+      "owner": "carlo.munoz@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2; External sharing links: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-007",
+      "site_name": "Member Services Portal",
+      "owner": "member.support@leg.bc.ca",
+      "normalized_label": "Unlabelled",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 5,
+      "risk_score_detail": "Recommended label Internal: +1; Unlabelled site: +2; Sensitivity label mismatch: +2",
+      "risk_level": "Medium",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-013",
+      "site_name": "ITD Project Plans",
+      "owner": "Carlo.Munoz@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 2,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-018",
+      "site_name": "Training Materials",
+      "owner": "training@leg.bc.ca",
+      "normalized_label": "Internal",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 1,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; External guests: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-001",
+      "site_name": "Corporate Communications",
+      "owner": "Comms.Lead@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Internal",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 3,
+      "risk_score_detail": "Recommended label Internal: +1; Sensitivity label mismatch: +2",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-015",
+      "site_name": "Public Job Postings",
+      "owner": "recruitment@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Public",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 0,
+      "risk_score_detail": "No material risk indicators",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    },
+    {
+      "site_id": "S-023",
+      "site_name": "Media Releases Approved",
+      "owner": "Comms.Lead@leg.bc.ca",
+      "normalized_label": "Public",
+      "recommended_label": "Public",
+      "total_pii_matches": 0,
+      "anonymous_link_count": 0,
+      "external_guests_clean": 0,
+      "risk_score": 0,
+      "risk_score_detail": "No material risk indicators",
+      "risk_level": "Low",
+      "copilot_reachable": true
+    }
+  ]
+}

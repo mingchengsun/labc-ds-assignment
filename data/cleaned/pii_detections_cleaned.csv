@@ -1,0 +1,21 @@
+site_id,detection_type,match_count,sample_context,match_count_clean,match_count_invalid
+S-003,SIN,212,benefits enrolment spreadsheet,212,False
+S-003,PII_bundle,198,name+email+home address,198,False
+S-014,SIN,140,payroll master file,140,False
+S-014,CreditCard,12,reimbursement card on file,12,False
+S-008,BudgetPattern,55,vendor pricing schedules,55,False
+S-009,APIKey_Secret,8,connection strings in runbook,8,False
+S-006,Privileged_keyword,33,"in camera, privileged",33,False
+S-012,PII_bundle,410,constituency casework,410,False
+S-012,SIN,96,constituency intake forms,96,False
+S-004,BudgetPattern,77,draft budget workbooks,77,False
+S-021,BudgetPattern,640,expense claim exports,640,False
+S-005,PII_bundle,150,broadcast contractor list,150,False
+S-016,Audit_finding,28,investigation summaries,28,False
+S-020,PII_bundle,60,reorg candidate list,60,False
+S-099,SIN,many,unmapped legacy export,0,True
+S-101,PII_bundle,,orphaned scan record,0,True
+S-017,Privileged_keyword,14,pre-tabling briefing keywords,14,False
+S-003,SIN,212,duplicate scan pass,212,False
+S-024,Security_sensitive,9,active incident notes,9,False
+S-022,PII_bundle,3300,unclassified legacy archive,3300,False

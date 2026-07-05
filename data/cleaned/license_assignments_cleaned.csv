@@ -1,0 +1,26 @@
+user_upn,display_name,department,license_sku,account_status,last_signin,copilot_eligible
+a.singh@leg.bc.ca,Aanya Singh,Hansard,E7,active,2025-11-05,True
+b.tomlin@leg.bc.ca,Ben Tomlin,hansard svcs,E7,active,2025-11-04,True
+c.reyes@leg.bc.ca,Carmen Reyes,HBS,E5,active,2025-10-30,False
+d.okafor@leg.bc.ca,Daniel Okafor,Hansard Broadcast,E7,active,2025-11-01,True
+e.lund@leg.bc.ca,Erika Lund,ITD,E7,active,2025-11-05,True
+f.cho@leg.bc.ca,Frank Cho,IT Dept,E7,active,2025-11-03,True
+svc-backup@leg.bc.ca,Backup Service,,E3,active,2024-02-11,False
+svc-scan@leg.bc.ca,Scan Service,,E3,active,2023-09-01,False
+g.murphy@leg.bc.ca,Gwen Murphy,Finance,E7,active,2025-11-04,True
+h.patel@leg.bc.ca,Hari Patel,Finance & Ops,E7,disabled,2025-06-20,False
+i.novak@leg.bc.ca,Iva Novak,Member Support,E7,active,2025-11-02,True
+j.bauer@leg.bc.ca,Jon Bauer,Member Services,E5,active,2025-10-29,False
+k.singh@leg.bc.ca,Aanya Singh,Hansard,E7,active,2025-11-05,True
+l.frost@leg.bc.ca,Lena Frost,Legal,E7,active,2025-11-06,True
+m.adeyemi@leg.bc.ca,Mo Adeyemi,Security,E7,active,2025-11-05,True
+n.dubois@leg.bc.ca,Nadia Dubois,Comms,E7,disabled,2025-03-15,False
+o.reilly@leg.bc.ca,Owen Reilly,Procurement,E7,active,2025-11-01,True
+p.evans@leg.bc.ca,Pat Evans,HR,E7,active,2025-11-04,True
+q.zhao@leg.bc.ca,Qing Zhao,ITD,E7,active,2025-09-12,True
+r.gill@leg.bc.ca,Raj Gill,Infrastructure,E5,active,2025-11-03,False
+shared-mbox-co@leg.bc.ca,Constituency Shared Mailbox,,E3,active,never,False
+t.olsen@leg.bc.ca,Tara Olsen,Training,E7,active,2025-10-28,True
+u.kaur@leg.bc.ca,Uma Kaur,Member Support,E7,active,2025-11-05,True
+v.brooks@leg.bc.ca,Vic Brooks,Records,E7,disabled,2025-01-09,False
+w.lim@leg.bc.ca,Will Lim,ITD,E7,active,2025-11-06,True
